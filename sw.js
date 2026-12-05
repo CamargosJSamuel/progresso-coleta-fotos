@@ -1,5 +1,5 @@
 /* Service worker do progresso: so guarda o app; os dados vem sempre da internet. */
-const V='progresso-bbb19f4839';
+const V='progresso-33ce4eb318';
 const CORE=['./','index.html','progresso.webmanifest','progresso-192.png','progresso-512.png','progresso-apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(x=>new Request(x,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
